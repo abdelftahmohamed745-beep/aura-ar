@@ -55,7 +55,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <div className="mt-4 flex items-baseline justify-between">
         <span className="label">معاينة حقيقية — جرّبها</span>
-        <span className="label">{String(i + 1).padStart(2, "0")} / {String(COMPONENTS.length).padStart(2, "0")}</span>
+        <span className="label" dir="ltr">{String(i + 1).padStart(2, "0")} / {String(COMPONENTS.length).padStart(2, "0")}</span>
       </div>
 
       <div className="mt-10">
