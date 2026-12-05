@@ -14,6 +14,7 @@ export const CATEGORIES: Category[] = [
   { slug: "animation", label: "حركة", description: "عدّادات، شريط لا نهائي، وتأثيرات ظهور." },
   { slug: "navigation", label: "تنقل", description: "تابس بمؤشر متحرك وقوائم منسدلة." },
   { slug: "forms", label: "فورم", description: "حقول إدخال بليبل عائم وتوهج." },
+  { slug: "sections", label: "أقسام", description: "شبكة بينتو، شعارات، وأقسام جاهزة للصفحة الرئيسية." },
 ];
 
 export const catLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;

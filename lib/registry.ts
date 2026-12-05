@@ -451,6 +451,262 @@ export function AnimatedTabs() {
   );
 }`,
   },
+
+  {
+    slug: "icon-button",
+    title: "زر أيقونة متوهج",
+    category: "buttons",
+    description: "زر دائري بأيقونة، بيطلع منه توهج بنفسجي عند الوقوف عليه.",
+    tags: ["Tailwind", "Hover"],
+    prompt:
+      "اعمل زر أيقونة React بـ Tailwind: مربع 48px باستدارة كاملة، حدود رقيقة وخلفية شبه شفافة. جواه عنصر مطلق فيه blur بنفسجي بيظهر بـ opacity عند الـ hover، والأيقونة فوقه بـ relative. ضيف transition ناعم 300ms على الحدود والتوهج.",
+    code: `import { Heart } from "lucide-react";
+
+export function IconButton() {
+  return (
+    <button className="group relative grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/5 text-white transition duration-300 hover:border-violet-400/50 hover:bg-white/10">
+      <span className="absolute inset-0 rounded-full bg-violet-500/40 opacity-0 blur-xl transition duration-300 group-hover:opacity-100" />
+      <Heart className="relative h-5 w-5" />
+    </button>
+  );
+}`,
+  },
+  {
+    slug: "split-button",
+    title: "زر منقسم بقائمة",
+    category: "buttons",
+    description: "إجراء أساسي + سهم بيفتح قائمة خيارات تانية، في زر واحد.",
+    tags: ["Tailwind", "Dropdown"],
+    prompt:
+      "اعمل زر منقسم React: حاوية flex باستدارة كاملة، الجزء الأول إجراء أساسي بخلفية متدرجة، والجزء التاني سهم بحد فاصل رقيق. لما تدوس السهم تفتح قائمة صغيرة بـ shadow وحدود، وتتقفل لما تدوس برة. خلّي القائمة absolute تحت الزر.",
+    code: `"use client";
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+
+export function SplitButton() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative inline-flex">
+      <button className="rounded-s-full bg-gradient-to-l from-violet-600 to-cyan-500 px-5 py-2.5 text-sm font-bold text-white">
+        نشر
+      </button>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-label="خيارات"
+        className="rounded-e-full border-s border-white/20 bg-gradient-to-l from-violet-600 to-cyan-500 px-3 text-white"
+      >
+        <ChevronDown className="h-4 w-4" />
+      </button>
+      {open && (
+        <ul className="absolute top-full mt-2 w-44 rounded-xl border border-white/10 bg-neutral-900 p-1 text-sm text-white shadow-xl">
+          <li className="rounded-lg px-3 py-2 hover:bg-white/10">نشر وجدولة</li>
+          <li className="rounded-lg px-3 py-2 hover:bg-white/10">حفظ كمسودة</li>
+        </ul>
+      )}
+    </div>
+  );
+}`,
+  },
+  {
+    slug: "stat-card",
+    title: "كارت إحصائية",
+    category: "cards",
+    description: "رقم كبير + نسبة تغيّر + رسم أعمدة صغير، في كارت واحد.",
+    tags: ["Tailwind", "Dashboard"],
+    prompt:
+      "اعمل كارت إحصائية React بـ Tailwind: عنوان صغير رمادي، رقم كبير عريض، شارة نسبة تغيّر خضراء بخلفية شفافة، وتحتهم 7 أعمدة صغيرة بارتفاعات مختلفة بتدرج بنفسجي-سماوي. خلّي الأعمدة flex-1 مع gap صغير وارتفاع الحاوية ثابت.",
+    code: `const bars = [40, 65, 52, 78, 60, 90, 72];
+
+export function StatCard() {
+  return (
+    <div className="w-64 rounded-3xl border border-white/10 bg-white/[0.04] p-5">
+      <p className="text-xs text-white/50">الحجوزات هذا الأسبوع</p>
+      <div className="mt-2 flex items-end gap-2">
+        <p className="text-3xl font-black text-white">1,284</p>
+        <span className="mb-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-400">
+          +12%
+        </span>
+      </div>
+      <div className="mt-4 flex h-12 items-end gap-1">
+        {bars.map((h, i) => (
+          <span
+            key={i}
+            style={{ height: h + "%" }}
+            className="flex-1 rounded-sm bg-gradient-to-t from-violet-600/80 to-cyan-400/80"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}`,
+  },
+  {
+    slug: "profile-card",
+    title: "كارت بروفايل",
+    category: "cards",
+    description: "صورة بحلقة متدرجة، اسم ودور، وزرار متابعة بيتحوّل.",
+    tags: ["React", "State"],
+    prompt:
+      "اعمل كارت بروفايل React: صورة دائرية حواليها حلقة متدرجة (padding + gradient)، اسم بخط عريض، ودور بلون باهت. تحتهم زرار متابعة بيتبدل بين حالتين: خلفية متدرجة «متابعة» وخلفية شفافة بحدود «تتابعه» مع تغيير النص عند الضغط.",
+    code: `"use client";
+import { useState } from "react";
+
+export function ProfileCard() {
+  const [following, setFollowing] = useState(false);
+
+  return (
+    <div className="w-64 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center">
+      <div className="mx-auto w-20 rounded-full bg-gradient-to-tr from-violet-500 to-cyan-400 p-[2px]">
+        <div className="grid h-20 w-20 place-items-center rounded-full bg-neutral-900 text-xl font-black text-white">
+          م
+        </div>
+      </div>
+      <p className="mt-3 text-base font-bold text-white">محمود سامي</p>
+      <p className="text-xs text-white/50">مطور واجهات — القاهرة</p>
+      <button
+        onClick={() => setFollowing((f) => !f)}
+        className={
+          following
+            ? "mt-4 w-full rounded-full border border-white/15 py-2 text-xs font-bold text-white/70"
+            : "mt-4 w-full rounded-full bg-gradient-to-l from-violet-600 to-cyan-500 py-2 text-xs font-bold text-white"
+        }
+      >
+        {following ? "تتابعه" : "متابعة"}
+      </button>
+    </div>
+  );
+}`,
+  },
+  {
+    slug: "testimonial-card",
+    title: "كارت رأي عميل",
+    category: "cards",
+    description: "اقتباس بعلامة تنصيص كبيرة، نجوم، وصاحب الرأي في سطر.",
+    tags: ["Tailwind", "Social proof"],
+    prompt:
+      "اعمل كارت رأي عميل React: علامة تنصيص كبيرة بلون البراند بشفافية، نص الاقتباس بخط مريح، 5 نجوم صغيرة بلون أصفر، وفي الآخر صورة دائرية + الاسم والدور. خلّي الكارت بحدود رقيقة وخلفية شبه شفافة.",
+    code: `import { Star } from "lucide-react";
+
+export function TestimonialCard() {
+  return (
+    <figure className="w-72 rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+      <span className="font-serif text-5xl leading-none text-violet-400/50">”</span>
+      <blockquote className="mt-1 text-sm leading-7 text-white/80">
+        الكود نضيف والحركة ناعمة. وفّرت عليّا أسبوع شغل في الصفحة الرئيسية.
+      </blockquote>
+      <div className="mt-4 flex gap-0.5 text-amber-400">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} className="h-3.5 w-3.5 fill-current" />
+        ))}
+      </div>
+      <figcaption className="mt-4 flex items-center gap-2.5">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-tr from-violet-500 to-cyan-400 text-[11px] font-bold text-white">
+          س
+        </span>
+        <span className="text-xs text-white/60">سارة — مؤسسة استوديو</span>
+      </figcaption>
+    </figure>
+  );
+}`,
+  },
+  {
+    slug: "grid-hero",
+    title: "هيرو شبكي",
+    category: "hero",
+    description: "شبكة نقط خفيفة + توهج مركزي، وعنوان في النص.",
+    tags: ["Tailwind", "CSS"],
+    prompt:
+      "اعمل هيرو React بـ Tailwind: خلفية شبكة نقط بـ radial-gradient صغير (16px) وmask بيخفف الأطراف، وتوهج دائري بنفسجي في النص بـ blur. العنوان في النص بخط عريض جداً وتحته سطر وصف وزرارين.",
+    code: `export function GridHero() {
+  return (
+    <section className="relative isolate overflow-hidden rounded-3xl bg-neutral-950 px-6 py-20 text-center">
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_75%)]" />
+      <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/25 blur-3xl" />
+      <div className="relative">
+        <h2 className="text-3xl font-black text-white sm:text-4xl">كل اللي تحتاجه في مكان واحد</h2>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-white/60">
+          مكوّنات جاهزة، كود نضيف، وحركة ناعمة.
+        </p>
+        <button className="mt-6 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-neutral-900">
+          ابدأ دلوقتي
+        </button>
+      </div>
+    </section>
+  );
+}`,
+  },
+  {
+    slug: "split-hero",
+    title: "هيرو منقسم",
+    category: "hero",
+    description: "نص على جنب وكارت واجهة على الجنب التاني، بمسافات مريحة.",
+    tags: ["Tailwind", "Layout"],
+    prompt:
+      "اعمل هيرو منقسم React: شبكة عمودين على الديسكتوب وعمود واحد على الموبايل. العمود الأول فيه شارة صغيرة، عنوان كبير، وصف، وزرارين. العمود التاني فيه كارت واجهة بحقول وخطوط وهمية وتوهج خلفه. استخدم gap كبير و padding سخي.",
+    code: `export function SplitHero() {
+  return (
+    <section className="grid items-center gap-10 rounded-3xl bg-neutral-950 p-8 md:grid-cols-2 md:p-12">
+      <div>
+        <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] text-white/60">
+          نسخة جديدة
+        </span>
+        <h2 className="mt-4 text-3xl font-black leading-tight text-white">
+          واجهة عربية تتحرك صح
+        </h2>
+        <p className="mt-3 max-w-sm text-sm leading-7 text-white/60">
+          مكوّنات جاهزة بكود وبرومبت، من غير ما تعيد بناء نفس الحاجة كل مرة.
+        </p>
+        <div className="mt-6 flex gap-2">
+          <button className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900">جرّب</button>
+          <button className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-bold text-white">التفاصيل</button>
+        </div>
+      </div>
+      <div className="relative">
+        <div className="absolute inset-0 rounded-2xl bg-violet-600/20 blur-2xl" />
+        <div className="relative space-y-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <div className="h-2 w-1/3 rounded-full bg-white/20" />
+          <div className="h-24 rounded-xl bg-gradient-to-tr from-violet-600/40 to-cyan-400/30" />
+          <div className="h-2 w-2/3 rounded-full bg-white/10" />
+          <div className="h-2 w-1/2 rounded-full bg-white/10" />
+        </div>
+      </div>
+    </section>
+  );
+}`,
+  },
+  {
+    slug: "bento-grid",
+    title: "شبكة بينتو",
+    category: "sections",
+    description: "أربع خلايا بأحجام مختلفة بتشرح الميزات بشكل بصري.",
+    tags: ["Tailwind", "Grid"],
+    prompt:
+      "اعمل شبكة بينتو React بـ Tailwind: شبكة 4 أعمدة على الديسكتوب، خلية كبيرة بتاخد عمودين وصفين، والتلات التانية بأحجام مختلفة. كل خلية بحدود رقيقة وخلفية شبه شفافة، وفيها عنوان صغير ووصف، وواحدة فيهم فيها شكل توهج. على الموبايل كل الخلايا بعرض كامل.",
+    code: `export function BentoGrid() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:col-span-2 lg:row-span-2">
+        <h3 className="text-lg font-bold text-white">كل حاجة جاهزة</h3>
+        <p className="mt-2 text-sm leading-7 text-white/60">مكوّنات مبنية RTL من الأساس.</p>
+        <div className="mt-6 h-40 rounded-2xl bg-gradient-to-tr from-violet-600/30 to-cyan-400/20" />
+      </div>
+      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+        <h3 className="text-sm font-bold text-white">نسخ بضغطة</h3>
+        <p className="mt-1 text-xs text-white/50">كود وبرومبت لكل مكوّن.</p>
+      </div>
+      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+        <h3 className="text-sm font-bold text-white">وضع ليلي</h3>
+        <p className="mt-1 text-xs text-white/50">ثيم كامل بمتغيرات CSS.</p>
+      </div>
+      <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:col-span-2">
+        <h3 className="text-sm font-bold text-white">حركة ناعمة</h3>
+        <p className="mt-1 text-xs text-white/50">Motion + CSS، من غير تقل.</p>
+      </div>
+    </div>
+  );
+}`,
+  },
 ];
 
 export const getComponent = (slug: string) => COMPONENTS.find((c) => c.slug === slug);
