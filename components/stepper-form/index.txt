@@ -1,0 +1,101 @@
+1:"$Sreact.fragment"
+2:"/aura-ar/_next/static/chunks/373bhxic1ra1b.js"
+3:"/aura-ar/_next/static/chunks/33l4upu2vtexq.js"
+4:"/aura-ar/_next/static/chunks/18l9bph0pm96z.js"
+5:"/aura-ar/_next/static/chunks/3gqp28t53y2ja.js"
+6:I[2779,["$2","$3","$4","$5"],"ThemeProvider"]
+7:I[28154,["$2","$3","$4","$5"],"Intro"]
+8:I[37618,["$2","$3","$4","$5"],"CursorDot"]
+9:I[48303,["$2","$3","$4","$5"],"SiteHeader"]
+a:I[39756,["$2","$3","$4","$5"],"default"]
+b:I[37457,["$2","$3","$4","$5"],"default"]
+c:"/aura-ar/_next/static/chunks/2ofm36pmol5vt.js"
+d:I[22016,["$2","$3","$4","$5","$c"],""]
+18:I[68027,["$2","$3","$4","$5"],"default",1]
+:HL["/aura-ar/_next/static/chunks/1binxp6cf8eom.css","style"]
+:HL["/aura-ar/_next/static/media/06265ba6950e841c-s.p.1rne3a59172go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/142d70d1a894e8a1-s.p.42x_n7yf15d0k.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/35a31ebad3e15f14-s.p.0c7ha31nuacbu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/3b5f3cdc08f76084-s.p.2vs72h_x6qrve.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/4237cb37ca93cea7-s.p.1fbvi_fot8u4l.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/4b17ec34145b5025-s.p.1cdo_ayqo8nkw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/861d9be630ba44be-s.p.0da8nscnv1nkd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/8a0c322f60e47dd1-s.p.3ihiqn4pviisd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/941d061a2bd9e7fe-s.p.3ik2qu-u9tgho.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aura-ar/_next/static/media/ae8a6189deba2b59-s.p.29a202atpp3ye.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+12:X
+15:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L16","p":false,"v":null}}]]
+13:[["children",{"s":{"n":"slug","t":"d","k":"stepper-form","s":[]},"h":512,"d":{"r":"$L14","p":false,"v":"$12"},"c":"$Q15"}]]
+10:[["children",{"s":"components","h":512,"d":{"r":"$L11","p":false,"v":"$12"},"c":"$Q13"}]]
+0:{"P":null,"c":["","components","stepper-form",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/aura-ar/_next/static/chunks/1binxp6cf8eom.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/aura-ar/_next/static/chunks/373bhxic1ra1b.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/aura-ar/_next/static/chunks/33l4upu2vtexq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/aura-ar/_next/static/chunks/18l9bph0pm96z.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/aura-ar/_next/static/chunks/3gqp28t53y2ja.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ar","dir":"rtl","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){try{var s=localStorage.getItem('mokawwanat-theme');var d=s?s==='dark':false;document.documentElement.classList.toggle('dark',d);}catch(e){}})();\n"}}]}],["$","body",null,{"className":"G1HziG_variable _8ib7cG_variable h6Ln4a_variable","children":["$","$L6",null,{"children":[["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","main",null,{"className":"relative","children":["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"shell flex min-h-[70vh] flex-col justify-center pt-24","children":[["$","p",null,{"className":"label","children":"خطأ ٤٠٤"}],["$","h1",null,{"className":"display mt-4 text-[16vw] leading-none sm:text-[8vw]","children":"مش موجود."}],["$","p",null,{"className":"mt-4 max-w-sm text-[13.5px] leading-8 text-muted","children":"الصفحة دي اتشالت أو اللينك قديم."}],["$","$Ld",null,{"href":"/components","className":"mt-8 w-fit border border-ink bg-ink px-5 py-3 text-[13px] text-paper","children":"رجّعني للمكتبة"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"mt-24 border-t border-line","children":["$","div",null,{"className":"shell py-12","children":[["$","div",null,{"className":"grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]","children":[["$","div",null,{"children":[["$","p",null,{"className":"display text-2xl","children":"مكوّنات"}],["$","p",null,{"className":"mt-3 max-w-sm text-[13px] leading-7 text-muted","children":"مكتبة تصميمات عربية للمبرمجين. كل مكوّن بيتعرض شغال، ومعه الكود والبرومبت الجاهز."}],["$","a",null,{"href":"https://github.com/abdelftahmohamed745-beep/aura-ar","target":"_blank","rel":"noreferrer","className":"label mt-5 inline-block underline decoration-line underline-offset-4 hover:text-ink","children":"github.com/abdelftahmohamed745-beep/aura-ar"}]]}],["$","div",null,{"children":[["$","p",null,{"className":"label","children":"الفئات"}],["$","ul",null,{"className":"mt-4 space-y-2.5","children":[["$","li","text",{"children":["$","$Ld",null,{"href":"/components?cat=text","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"نصوص"}]}],["$","li","animation",{"children":["$","$Ld",null,{"href":"/components?cat=animation","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"حركة"}]}],["$","li","navigation",{"children":["$","$Ld",null,{"href":"/components?cat=navigation","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"تنقل"}]}],["$","li","cards",{"children":["$","$Ld",null,{"href":"/components?cat=cards","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"كروت"}]}],["$","li","sections",{"children":["$","$Ld",null,{"href":"/components?cat=sections","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"أقسام"}]}]]}]]}],["$","div",null,{"children":[["$","p",null,{"className":"label","children":"المكتبة"}],["$","ul",null,{"className":"mt-4 space-y-2.5","children":[["$","li",null,{"children":["$","$Ld",null,{"href":"/components","className":"text-[13px] text-muted hover:text-ink","children":"كل المكوّنات"}]}],["$","li",null,{"children":["$","$Ld",null,{"href":"/#how","className":"text-[13px] text-muted hover:text-ink","children":"طريقة الاستخدام"}]}],["$","li",null,{"children":["$","$Ld",null,{"href":"/#faq","className":"text-[13px] text-muted hover:text-ink","children":"أسئلة شائعة"}]}]]}]]}]]}],["$","div",null,{"className":"mt-12 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between","children":["$Le","$Lf"]}]]}]}]]}]}]]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":"$L17","p":false,"v":null}},"m":"$undefined","G":["$18",["$L19"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"RaxCJAwU69TwPKvhvxiiG"}
+1b:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+1c:"$Sreact.suspense"
+1e:"ViewportBoundary"
+1f:I[97367,["$2","$3","$4","$5"],"$1e"]
+21:"MetadataBoundary"
+22:I[97367,["$2","$3","$4","$5"],"$21"]
+e:["$","p",null,{"className":"label","children":"© 2026 مكوّنات"}]
+f:["$","p",null,{"className":"label","children":"Next.js — Tailwind — Motion"}]
+11:["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+14:["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+16:["$","$1","c",{"children":["$L1a",[["$","script","script-0",{"src":"/aura-ar/_next/static/chunks/2ofm36pmol5vt.js","async":true,"nonce":"$undefined"}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}]
+17:["$","$1","h",{"children":[null,["$","$L1f",null,{"children":"$L20"}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":"$L23"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+19:["$","link","0",{"rel":"stylesheet","href":"/aura-ar/_next/static/chunks/1binxp6cf8eom.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+24:I[45910,["$2","$3","$4","$5","$c"],"MaskLine"]
+25:I[45910,["$2","$3","$4","$5","$c"],"Reveal"]
+26:I[68995,["$2","$3","$4","$5","$c"],"PreviewPlate"]
+27:I[58296,["$2","$3","$4","$5","$c"],"CodePanel"]
+12:C
+28:T5c8,"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+
+const steps = ["الاسم", "البريد", "التأكيد"];
+
+export function StepperForm() {
+  const [step, setStep] = useState(0);
+  const [done, setDone] = useState(false);
+
+  return (
+    <div className="w-80">
+      <div className="flex gap-1.5">
+        {steps.map((_, i) => (
+          <span key={i} className={"h-0.5 flex-1 " + (i <= step ? "bg-neutral-900" : "bg-neutral-300")} />
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -16 }}
+          transition={{ duration: 0.25 }}
+          className="mt-6"
+        >
+          <p className="text-[10px] tracking-widest text-neutral-500">
+            خطوة {step + 1} من {steps.length}
+          </p>
+          <input
+            placeholder={steps[step]}
+            className="mt-2 w-full border-b border-neutral-300 bg-transparent py-2 text-lg outline-none focus:border-neutral-900"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <button
+        onClick={() => (step < 2 ? setStep(step + 1) : setDone(true))}
+        className="mt-6 w-full bg-neutral-900 py-2.5 text-xs font-bold text-white"
+      >
+        {done ? "تم الإرسال" : step === 2 ? "إرسال" : "التالي"}
+      </button>
+    </div>
+  );
+}1a:["$","article",null,{"className":"shell pt-24 sm:pt-28","children":[["$","div",null,{"className":"flex items-center justify-between border-b border-line pb-3","children":[["$","$Ld",null,{"href":"/components","className":"label hover:text-ink","children":"← كل المكوّنات"}],["$","span",null,{"className":"label","children":["06"," / ","فورم"]}]]}],["$","div",null,{"className":"mt-8 grid gap-6 sm:grid-cols-[1.4fr_1fr] sm:items-end sm:gap-12","children":[["$","h1",null,{"className":"display text-[11vw] leading-[1.05] sm:text-[4.6vw]","children":["$","$L24",null,{"children":"فورم بخطوات"}]}],["$","$L25",null,{"delay":0.1,"children":[["$","p",null,{"className":"text-[13.5px] leading-8 text-ink/80","children":"ثلاث خطوات بشريط تقدم، والانتقال بينهم بحركة أفقية."}],["$","div",null,{"className":"mt-4 flex flex-wrap gap-x-4 gap-y-2","children":[["$","span","React",{"className":"label","children":"React"}],["$","span","Forms",{"className":"label","children":"Forms"}]]}]]}]]}],["$","div",null,{"className":"mt-10 border border-line bg-plate","children":["$","$L26",null,{"slug":"stepper-form","zoom":true,"className":"min-h-[320px] sm:min-h-[440px]"}]}],["$","div",null,{"className":"mt-4 flex items-baseline justify-between","children":[["$","span",null,{"className":"label","children":"معاينة حقيقية — جرّبها"}],["$","span",null,{"className":"label","dir":"ltr","children":["06"," / ","08"]}]]}],["$","div",null,{"className":"mt-10","children":["$","$L27",null,{"code":"$28","prompt":"اعمل فورم React من 3 خطوات: شريط تقدم فوق بثلاث شرطات بتتلوّن حسب الخطوة، والمحتوى بيتغير بحركة fade وslide أفقي. الزرار الأساسي بيتحول لـ تم الإرسال في الآخر. خلّي كل خطوة فيها حقل واحد بس، والحالة في useState واحد."}]}],["$","nav",null,{"className":"mt-14 grid grid-cols-2 divide-x divide-line border-y border-line","children":[["$","div",null,{"className":"py-5 pe-4","children":["$","$Ld",null,{"href":"/components/stats-row","className":"group block","children":[["$","span",null,{"className":"label","children":"السابق"}],["$","span",null,{"className":"mt-1 block text-base font-medium transition-colors group-hover:text-accent","children":"صف أرقام"}]]}]}],["$","div",null,{"className":"py-5 ps-4 text-end","children":["$","$Ld",null,{"href":"/components/chart-card","className":"group block","children":[["$","span",null,{"className":"label","children":"التالي"}],["$","span",null,{"className":"mt-1 block text-base font-medium transition-colors group-hover:text-accent","children":"رسم بياني متحرك"}]]}]}]]}],"$L29"]}]
+2a:I[5014,["$2","$3","$4","$5","$c"],"default"]
+29:["$","div",null,{"className":"mt-10","children":["$","a",null,{"href":"https://github.com/abdelftahmohamed745-beep/aura-ar","target":"_blank","rel":"noreferrer","className":"inline-flex items-center gap-2 border-b border-ink pb-1 text-[13px] font-medium","children":["شوف الكود على جيت هوب ",["$","$L2a",null,{"ref":"$undefined","icon":{"name":"arrow-up-left","size":24,"node":[["path",{"d":"M7 17V7h10","key":"11bw93"}],["path",{"d":"M17 17 7 7","key":"2786uv"}]]},"className":"h-3.5 w-3.5"}]]}]}]
+20:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f1e9","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0c0b09","media":"(prefers-color-scheme: dark)"}]]
+2b:I[27201,["$2","$3","$4","$5"],"IconMark"]
+1d:null
+23:[["$","title","0",{"children":"فورم بخطوات — مكوّنات"}],["$","meta","1",{"name":"description","content":"ثلاث خطوات بشريط تقدم، والانتقال بينهم بحركة أفقية."}],["$","link","2",{"rel":"icon","href":"/aura-ar/icon.svg?icon.2e0odnuy403rg.svg","sizes":"any","type":"image/svg+xml"}],["$","$L2b","3",{}]]

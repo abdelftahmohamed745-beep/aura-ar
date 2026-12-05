@@ -1,0 +1,126 @@
+1:"$Sreact.fragment"
+2:"/aura-ar/_next/static/chunks/373bhxic1ra1b.js"
+3:"/aura-ar/_next/static/chunks/33l4upu2vtexq.js"
+4:"/aura-ar/_next/static/chunks/18l9bph0pm96z.js"
+5:"/aura-ar/_next/static/chunks/3gqp28t53y2ja.js"
+6:I[2779,["$2","$3","$4","$5"],"ThemeProvider"]
+7:I[28154,["$2","$3","$4","$5"],"Intro"]
+8:I[37618,["$2","$3","$4","$5"],"CursorDot"]
+9:I[48303,["$2","$3","$4","$5"],"SiteHeader"]
+a:I[39756,["$2","$3","$4","$5"],"default"]
+b:I[37457,["$2","$3","$4","$5"],"default"]
+c:I[22016,["$2","$3","$4","$5"],""]
+:HL["/aura-ar/_next/static/chunks/1binxp6cf8eom.css","style"]
+e:X
+12:X
+12:C
+13:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$L14","p":"$@15","v":null,"s":"$e"}}]]
+f:[["children",{"s":"components","h":96,"d":{"r":"$L10","p":"$@11","v":"$12","s":"$e"},"c":"$Q13"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/aura-ar/_next/static/chunks/1binxp6cf8eom.css","precedence":"next"}],["$","script","script-0",{"src":"/aura-ar/_next/static/chunks/373bhxic1ra1b.js","async":true}],["$","script","script-1",{"src":"/aura-ar/_next/static/chunks/33l4upu2vtexq.js","async":true}],["$","script","script-2",{"src":"/aura-ar/_next/static/chunks/18l9bph0pm96z.js","async":true}],["$","script","script-3",{"src":"/aura-ar/_next/static/chunks/3gqp28t53y2ja.js","async":true}]],["$","html",null,{"lang":"ar","dir":"rtl","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){try{var s=localStorage.getItem('mokawwanat-theme');var d=s?s==='dark':false;document.documentElement.classList.toggle('dark',d);}catch(e){}})();\n"}}]}],["$","body",null,{"className":"G1HziG_variable _8ib7cG_variable h6Ln4a_variable","children":["$","$L6",null,{"children":[["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","main",null,{"className":"relative","children":["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}],"notFound":[["$","section",null,{"className":"shell flex min-h-[70vh] flex-col justify-center pt-24","children":[["$","p",null,{"className":"label","children":"خطأ ٤٠٤"}],["$","h1",null,{"className":"display mt-4 text-[16vw] leading-none sm:text-[8vw]","children":"مش موجود."}],["$","p",null,{"className":"mt-4 max-w-sm text-[13.5px] leading-8 text-muted","children":"الصفحة دي اتشالت أو اللينك قديم."}],["$","$Lc",null,{"href":"/components","className":"mt-8 w-fit border border-ink bg-ink px-5 py-3 text-[13px] text-paper","children":"رجّعني للمكتبة"}]]}],[]]}]}],["$","footer",null,{"className":"mt-24 border-t border-line","children":["$","div",null,{"className":"shell py-12","children":[["$","div",null,{"className":"grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]","children":[["$","div",null,{"children":[["$","p",null,{"className":"display text-2xl","children":"مكوّنات"}],["$","p",null,{"className":"mt-3 max-w-sm text-[13px] leading-7 text-muted","children":"مكتبة تصميمات عربية للمبرمجين. كل مكوّن بيتعرض شغال، ومعه الكود والبرومبت الجاهز."}],["$","a",null,{"href":"https://github.com/abdelftahmohamed745-beep/aura-ar","target":"_blank","rel":"noreferrer","className":"label mt-5 inline-block underline decoration-line underline-offset-4 hover:text-ink","children":"github.com/abdelftahmohamed745-beep/aura-ar"}]]}],["$","div",null,{"children":[["$","p",null,{"className":"label","children":"الفئات"}],["$","ul",null,{"className":"mt-4 space-y-2.5","children":[["$","li","text",{"children":["$","$Lc",null,{"href":"/components?cat=text","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"نصوص"}]}],["$","li","animation",{"children":["$","$Lc",null,{"href":"/components?cat=animation","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"حركة"}]}],["$","li","navigation",{"children":["$","$Lc",null,{"href":"/components?cat=navigation","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"تنقل"}]}],["$","li","cards",{"children":["$","$Lc",null,{"href":"/components?cat=cards","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"كروت"}]}],["$","li","sections",{"children":["$","$Lc",null,{"href":"/components?cat=sections","className":"text-[13px] text-muted transition-colors hover:text-ink","children":"أقسام"}]}]]}]]}],["$","div",null,{"children":[["$","p",null,{"className":"label","children":"المكتبة"}],["$","ul",null,{"className":"mt-4 space-y-2.5","children":[["$","li",null,{"children":["$","$Lc",null,{"href":"/components","className":"text-[13px] text-muted hover:text-ink","children":"كل المكوّنات"}]}],["$","li",null,{"children":["$","$Lc",null,{"href":"/#how","className":"text-[13px] text-muted hover:text-ink","children":"طريقة الاستخدام"}]}],["$","li",null,{"children":["$","$Lc",null,{"href":"/#faq","className":"text-[13px] text-muted hover:text-ink","children":"أسئلة شائعة"}]}]]}]]}]]}],["$","div",null,{"className":"mt-12 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between","children":[["$","p",null,{"className":"label","children":"© 2026 مكوّنات"}],["$","p",null,{"className":"label","children":"Next.js — Tailwind — Motion"}]]}]]}]}]]}]}]]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":"$L16","p":"$@17","v":null,"s":"$e"}},"u":"$@18","b":"RaxCJAwU69TwPKvhvxiiG"}
+19:"/aura-ar/_next/static/chunks/0_ejwpze5deah.js"
+1a:I[45910,["$2","$3","$4","$5","$19"],"MaskLine"]
+1b:"$Sreact.suspense"
+1c:I[71406,["$2","$3","$4","$5","$19"],"BrowseList"]
+21:"ViewportBoundary"
+22:I[97367,["$2","$3","$4","$5"],"$21"]
+23:"MetadataBoundary"
+24:I[97367,["$2","$3","$4","$5"],"$23"]
+25:I[27201,["$2","$3","$4","$5"],"IconMark"]
+10:["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}]
+1d:T5c8,"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+
+const steps = ["الاسم", "البريد", "التأكيد"];
+
+export function StepperForm() {
+  const [step, setStep] = useState(0);
+  const [done, setDone] = useState(false);
+
+  return (
+    <div className="w-80">
+      <div className="flex gap-1.5">
+        {steps.map((_, i) => (
+          <span key={i} className={"h-0.5 flex-1 " + (i <= step ? "bg-neutral-900" : "bg-neutral-300")} />
+        ))}
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -16 }}
+          transition={{ duration: 0.25 }}
+          className="mt-6"
+        >
+          <p className="text-[10px] tracking-widest text-neutral-500">
+            خطوة {step + 1} من {steps.length}
+          </p>
+          <input
+            placeholder={steps[step]}
+            className="mt-2 w-full border-b border-neutral-300 bg-transparent py-2 text-lg outline-none focus:border-neutral-900"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <button
+        onClick={() => (step < 2 ? setStep(step + 1) : setDone(true))}
+        className="mt-6 w-full bg-neutral-900 py-2.5 text-xs font-bold text-white"
+      >
+        {done ? "تم الإرسال" : step === 2 ? "إرسال" : "التالي"}
+      </button>
+    </div>
+  );
+}1e:T5a9,"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+
+const items = [
+  { q: "المكوّنات مجانية؟", a: "أيوه، والكود مفتوح المصدر." },
+  { q: "بتشتغل مع Next.js؟", a: "أي مشروع React بيشتغل." },
+];
+
+export function EditorialAccordion() {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="divide-y divide-neutral-300 border-y border-neutral-300">
+      {items.map((it, i) => (
+        <div key={it.q}>
+          <button
+            onClick={() => setOpen(open === i ? -1 : i)}
+            className="flex w-full items-center justify-between gap-4 py-4 text-start"
+          >
+            <span className="text-lg font-semibold">{it.q}</span>
+            <span className="font-mono text-lg text-neutral-400">{open === i ? "−" : "+"}</span>
+          </button>
+          <AnimatePresence initial={false}>
+            {open === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="overflow-hidden"
+              >
+                <p className="pb-4 text-sm leading-7 text-neutral-600">{it.a}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}14:["$","$1","c",{"children":[["$","section",null,{"className":"shell pt-24 sm:pt-28","children":[["$","div",null,{"className":"flex items-center justify-between border-b border-line pb-3","children":[["$","span",null,{"className":"label","children":"الفهرس"}],["$","span",null,{"className":"label","children":["08"," مكوّن"]}]]}],["$","h1",null,{"className":"display mt-8 text-[12vw] leading-[1.05] sm:text-[5.4vw]","children":["$","$L1a",null,{"children":"كل المكوّنات"}]}],["$","p",null,{"className":"mt-5 max-w-lg text-[13.5px] leading-8 text-muted","children":"افتح أي مكوّن تشوفه شغّال، وتاخد الكود والبرومبت بتاعه. كلهم مبنيين على نفس الهوية: نفس الألوان، نفس المسافات، نفس الحركة."}],["$","div",null,{"className":"mt-10","children":["$","$1b",null,{"fallback":["$","div",null,{"className":"h-40"}],"children":["$","$L1c",null,{"items":[{"slug":"kinetic-headline","title":"عنوان بكلمات متبدّلة","category":"text","description":"كلمة واحدة في العنوان بتتبدل بكلمة تانية بحركة قناع، من غير ما السطر يتزحزح.","tags":["React","Motion"],"featured":true,"prompt":"اعمل عنوان React فيه كلمة متغيّرة: مصفوفة كلمات، كل 2.5 ثانية الكلمة الحالية تطلع لفوق وتختفي واللي بعدها تدخل من تحت، جوه حاوية overflow-hidden بارتفاع سطر ثابت عشان مفيش قفزة في التصميم. استخدم AnimatePresence mode=wait و motion.span بـ y من 100% لـ 0.","code":"\"use client\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\n\nconst words = [\"أسرع\", \"أنضف\", \"أرخص\"];\n\nexport function KineticHeadline() {\n  const [i, setI] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => setI((n) => (n + 1) % words.length), 2400);\n    return () => clearInterval(id);\n  }, []);\n\n  return (\n    <h1 className=\"text-5xl font-extrabold leading-[1.1]\">\n      واجهة عربية{\" \"}\n      <span className=\"inline-block h-[1.1em] overflow-hidden align-bottom text-red-700\">\n        <AnimatePresence mode=\"wait\">\n          <motion.span\n            key={words[i]}\n            className=\"block\"\n            initial={{ y: \"100%\" }}\n            animate={{ y: 0 }}\n            exit={{ y: \"-100%\" }}\n            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}\n          >\n            {words[i]}\n          </motion.span>\n        </AnimatePresence>\n      </span>{\" \"}\n      من أول مرة\n    </h1>\n  );\n}"},{"slug":"ticker","title":"شريط متحرك","category":"animation","description":"شريط أفقي بيتحرك باستمرار وبيقف عند اللمس، للعروض أو التنبيهات.","tags":["CSS","Tailwind"],"featured":true,"prompt":"اعمل شريط متحرك في React بـ Tailwind: كرر العناصر مرتين جوه div بـ min-w-max، وحرّكه بـ animation translateX من 0 لـ -50% في 40 ثانية linear infinite. حط عليه حدود رقيقة فوق وتحت، وخلّيه يقف عند الـ hover بـ animation-play-state: paused. ضيف فاصل صغير معيّن الشكل بين كل عنصرين.","code":"const items = [\"خصم 20% على الباقة السنوية\", \"تحديث جديد\", \"مكوّنات جديدة كل أسبوع\"];\n\nexport function Ticker() {\n  const row = [...items, ...items];\n  return (\n    <div className=\"flex overflow-hidden border-y border-neutral-300\">\n      <div className=\"flex min-w-max animate-[ticker_40s_linear_infinite] items-center gap-8 py-3 hover:[animation-play-state:paused]\">\n        {row.map((t, i) => (\n          <span key={i} className=\"flex items-center gap-8 text-xs tracking-widest\">\n            {t}\n            <span className=\"h-1 w-1 rotate-45 bg-red-700\" />\n          </span>\n        ))}\n      </div>\n    </div>\n  );\n}"},{"slug":"index-list","title":"قائمة مرقّمة","category":"navigation","description":"قائمة بأرقام كبيرة، الصف بيفتح ويلمع عند الوقوف عليه — بديل أنيق للكروت.","tags":["React","Editorial"],"featured":true,"prompt":"اعمل قائمة مرقّمة React: كل صف فيه رقم بخط mono صغير، عنوان كبير بخط display، ووصف قصير، وسهم في الطرف. عند الـ hover يظهر خط سفلي بلون البراند وتتحرك القائمة شوية لليسار. على الموبايل الصفوف تتكدس برقم فوق العنوان.","code":"const items = [\n  { n: \"01\", title: \"تصميم الواجهة\", note: \"هوية ومسارات\" },\n  { n: \"02\", title: \"تطوير الواجهة\", note: \"React وTailwind\" },\n  { n: \"03\", title: \"الحركة\", note: \"Motion وCSS\" },\n];\n\nexport function IndexList() {\n  return (\n    <ul className=\"divide-y divide-neutral-300 border-y border-neutral-300\">\n      {items.map((it) => (\n        <li key={it.n}>\n          <a href=\"#\" className=\"group flex items-baseline gap-4 px-1 py-5 transition-transform duration-300 hover:-translate-x-1\">\n            <span className=\"font-mono text-xs text-neutral-500\">{it.n}</span>\n            <span className=\"text-2xl font-bold\">{it.title}</span>\n            <span className=\"ms-auto text-xs text-neutral-500\">{it.note}</span>\n            <span className=\"h-px w-6 bg-neutral-400 transition-all duration-300 group-hover:w-10 group-hover:bg-red-700\" />\n          </a>\n        </li>\n      ))}\n    </ul>\n  );\n}"},{"slug":"product-card","title":"كارت منتج بحدود","category":"cards","description":"كارت بحدود صلبة وصورة بمساحة كبيرة، التفاصيل بتظهر عند الوقوف عليه.","tags":["Tailwind","Hover"],"featured":true,"prompt":"اعمل كارت منتج React: حدود 1px بلون غامق، بدون ظل ولا استدارة كبيرة، مساحة صورة بنسبة 4:5 بخلفية فاتحة، وتحتها الاسم والسعر بخط mono. ضيف زر بيظهر من تحت عند الـ hover بحركة translate، وخلّي الكارت كله يتحرك 2px لفوق.","code":"export function ProductCard() {\n  return (\n    <article className=\"group w-64 border border-neutral-800 bg-white\">\n      <div className=\"relative aspect-[4/5] overflow-hidden bg-neutral-100\">\n        <div className=\"absolute inset-0 bg-gradient-to-br from-neutral-200 to-neutral-300 transition-transform duration-500 group-hover:scale-105\" />\n        <button className=\"absolute inset-x-0 bottom-0 translate-y-full bg-neutral-900 py-2.5 text-xs font-bold text-white transition-transform duration-300 group-hover:translate-y-0\">\n          أضف للسلة\n        </button>\n      </div>\n      <div className=\"flex items-baseline justify-between p-4\">\n        <h3 className=\"text-sm font-bold\">قميص كتان</h3>\n        <p className=\"font-mono text-xs\">450 ج.م</p>\n      </div>\n    </article>\n  );\n}"},{"slug":"stats-row","title":"صف أرقام","category":"sections","description":"أرقام ضخمة بتعدّ لما تظهر، بخطوط فاصلة رقيقة وليبل صغير.","tags":["Motion","useInView"],"prompt":"اعمل صف أرقام React: 3 أو 4 أعمدة بخط علوي رقيق، الرقم بخط display ضخم بيتعدّ من صفر لما يظهر في الشاشة (useInView + animate على useMotionValue)، وتحته ليبل صغير بحروف متباعدة. خلّي الأرقام tabular-nums واتجاهها ltr.","code":"\"use client\";\nimport { animate, motion, useInView, useMotionValue, useTransform } from \"motion/react\";\nimport { useEffect, useRef } from \"react\";\n\nfunction Stat({ to, label }: { to: number; label: string }) {\n  const ref = useRef<HTMLParagraphElement>(null);\n  const inView = useInView(ref, { once: true });\n  const v = useMotionValue(0);\n  const text = useTransform(v, (n) => Math.round(n).toString());\n\n  useEffect(() => {\n    if (inView) animate(v, to, { duration: 1.4 });\n  }, [inView, v, to]);\n\n  return (\n    <div className=\"border-t border-neutral-300 pt-3\">\n      <p ref={ref} className=\"font-mono text-4xl tabular-nums\" dir=\"ltr\">\n        <motion.span>{text}</motion.span>+\n      </p>\n      <p className=\"mt-2 text-[10px] tracking-widest text-neutral-500\">{label}</p>\n    </div>\n  );\n}\n\nexport function StatsRow() {\n  return (\n    <div className=\"grid grid-cols-3 gap-6\">\n      <Stat to={120} label=\"مكوّن\" />\n      <Stat to={38} label=\"دولة\" />\n      <Stat to={99} label=\"رضا\" />\n    </div>\n  );\n}"},{"slug":"stepper-form","title":"فورم بخطوات","category":"forms","description":"ثلاث خطوات بشريط تقدم، والانتقال بينهم بحركة أفقية.","tags":["React","Forms"],"prompt":"اعمل فورم React من 3 خطوات: شريط تقدم فوق بثلاث شرطات بتتلوّن حسب الخطوة، والمحتوى بيتغير بحركة fade وslide أفقي. الزرار الأساسي بيتحول لـ تم الإرسال في الآخر. خلّي كل خطوة فيها حقل واحد بس، والحالة في useState واحد.","code":"$1d"},{"slug":"chart-card","title":"رسم بياني متحرك","category":"cards","description":"خط SVG بيرسم نفسه عند الظهور، بنقط وقيم ظاهرة.","tags":["SVG","Motion"],"prompt":"اعمل كارت رسم بياني React: مسار SVG واحد بقيم ثابتة، بيرسم نفسه عند الظهور باستخدام strokeDasharray و strokeDashoffset مع animation. حط خط شبكة أفقي خفيف، وقيمة كبيرة فوق، وليبل صغير تحت. خلّي المسار متدرج اللون من البراند لشفاف.","code":"\"use client\";\nimport { motion } from \"motion/react\";\n\nconst points = \"0,60 30,48 60,52 90,30 120,38 150,14 180,22\";\n\nexport function ChartCard() {\n  return (\n    <div className=\"w-72 border border-neutral-300 p-4\">\n      <p className=\"text-[10px] tracking-widest text-neutral-500\">الزيارات — 7 أيام</p>\n      <p className=\"mt-1 font-mono text-3xl\" dir=\"ltr\">12,480</p>\n      <svg viewBox=\"0 0 180 70\" className=\"mt-4 w-full\">\n        <line x1=\"0\" y1=\"60\" x2=\"180\" y2=\"60\" stroke=\"currentColor\" strokeOpacity=\"0.15\" />\n        <motion.polyline\n          points={points}\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.5\"\n          initial={{ pathLength: 0 }}\n          whileInView={{ pathLength: 1 }}\n          viewport={{ once: true }}\n          transition={{ duration: 1.4, ease: \"easeInOut\" }}\n        />\n      </svg>\n    </div>\n  );\n}"},{"slug":"editorial-accordion","title":"أكورديون تحريري","category":"sections","description":"أسئلة بخط كبير وفواصل رقيقة، بتفتح بسلاسة من غير صناديق.","tags":["React","Motion"],"prompt":"اعمل أكورديون React بشكل تحريري: بدون كروت ولا خلفيات، بس فواصل رقيقة بين الصفوف. السؤال بخط كبير (18-20px)، والزرار بياخد عرض الصف كله، والإجابة بتفتح بحركة height من 0 لـ auto. الأيقونة زائد بتتحول لخط ناقص بلون البراند.","code":"$1e"}]}]}]}]]}],["$L1f"],"$L20"]}]
+16:["$","$1","h",{"children":[null,["$","$L22",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f1e9","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0c0b09","media":"(prefers-color-scheme: dark)"}]]}],["$","$L24",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"المكوّنات — مكوّنات"}],["$","meta","1",{"name":"description","content":"كل مكوّنات المكتبة: معاينة شغالة، كود، وبرومبت عربي."}],["$","link","2",{"rel":"icon","href":"/aura-ar/icon.svg?icon.2e0odnuy403rg.svg","sizes":"any","type":"image/svg+xml"}],["$","$L25","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+26:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+e:300
+1f:["$","script","script-0",{"src":"/aura-ar/_next/static/chunks/0_ejwpze5deah.js","async":true}]
+20:["$","$L26",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+18:true
+e:C
+27:null
+11:"$undefined"
+d:"$undefined"
+17:"$undefined"
+15:"$undefined"
