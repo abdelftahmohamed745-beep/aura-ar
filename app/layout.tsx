@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme";
-import { SmoothScroll } from "@/components/smooth-scroll";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { Grain } from "@/components/backgrounds";
+import { Intro } from "@/components/intro";
+import { CursorDot } from "@/components/cursor-dot";
 
-const display = Cairo({
+const display = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["600", "700", "800", "900"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -22,37 +21,28 @@ const body = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: {
-    default: "مكوّنات — مكتبة تصميمات عربية للمبرمجين",
-    template: "%s | مكوّنات",
-  },
+  title: { default: "مكوّنات — مكتبة تصميمات عربية", template: "%s — مكوّنات" },
   description:
-    "مكتبة مكوّنات عربية جاهزة: أزرار، كروت، هيرو، أنيميشن. شوف المكوّن شغال، خد الكود أو البرومبت وانسخه في مشروعك.",
-  keywords: ["مكونات عربية", "RTL", "Tailwind", "React", "أنيميشن", "مكتبة تصميم"],
-  openGraph: {
-    title: "مكوّنات — مكتبة تصميمات عربية",
-    description: "مكوّنات عربية جاهزة بكود وبرومبت. انسخ، لصق، خلص.",
-    type: "website",
-  },
+    "مكتبة مكوّنات عربية للمبرمجين: معاينة شغالة، كود، وبرومبت عربي جاهز لكل مكوّن.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06060b" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f6fb" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0b09" },
   ],
 };
 
 const themeScript = `
-(function(){
-  try {
-    var stored = localStorage.getItem('mokawwanat-theme');
-    var dark = stored ? stored === 'dark' : true;
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  } catch (e) {}
-})();
+(function(){try{var s=localStorage.getItem('mokawwanat-theme');var d=s?s==='dark':false;document.documentElement.classList.toggle('dark',d);}catch(e){}})();
 `;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -61,13 +51,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${display.variable} ${body.variable} antialiased`}>
+      <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
         <ThemeProvider>
-          <SmoothScroll />
-          <ScrollProgress />
-          <Grain />
+          <Intro />
+          <CursorDot />
           <SiteHeader />
-          <main className="relative z-10">{children}</main>
+          <main className="relative">{children}</main>
           <SiteFooter />
         </ThemeProvider>
       </body>

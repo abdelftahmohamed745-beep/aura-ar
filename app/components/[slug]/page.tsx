@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronLeft } from "lucide-react";
-import { Aurora } from "@/components/backgrounds";
-import { DetailTabs } from "@/components/detail-tabs";
-import { PreviewStage } from "@/components/component-card";
-import { Reveal } from "@/components/ui";
+import { ArrowUpLeft } from "lucide-react";
+import { CodePanel } from "@/components/code-panel";
+import { PreviewPlate } from "@/components/plate";
+import { MaskLine, Reveal } from "@/components/ui";
 import { COMPONENTS, getComponent } from "@/lib/registry";
-import { catLabel } from "@/lib/site";
+import { catIndex, catLabel } from "@/lib/site";
 
 export function generateStaticParams() {
   return COMPONENTS.map((c) => ({ slug: c.slug }));
@@ -16,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const item = getComponent(slug);
-  if (!item) return { title: "مكوّن غير موجود" };
+  if (!item) return { title: "غير موجود" };
   return { title: item.title, description: item.description };
 }
 
@@ -25,94 +24,71 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const item = getComponent(slug);
   if (!item) notFound();
 
-  const index = COMPONENTS.findIndex((c) => c.slug === item.slug);
-  const prev = COMPONENTS[index - 1];
-  const next = COMPONENTS[index + 1];
-  const related = COMPONENTS.filter((c) => c.category === item.category && c.slug !== item.slug).slice(0, 3);
+  const i = COMPONENTS.findIndex((c) => c.slug === item.slug);
+  const prev = COMPONENTS[i - 1];
+  const next = COMPONENTS[i + 1];
 
   return (
-    <article className="relative overflow-hidden pb-20 pt-28 sm:pt-32">
-      <Aurora className="opacity-50" />
-      <div className="container-page relative">
-        <Reveal>
-          <nav className="flex items-center gap-1.5 text-[11px] text-muted">
-            <Link href="/" className="hover:text-ink">الرئيسية</Link>
-            <ChevronLeft className="h-3 w-3" />
-            <Link href="/components" className="hover:text-ink">المكوّنات</Link>
-            <ChevronLeft className="h-3 w-3" />
-            <Link href={`/components?cat=${item.category}`} className="hover:text-ink">{catLabel(item.category)}</Link>
-          </nav>
+    <article className="shell pt-24 sm:pt-28">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <Link href="/components" className="label hover:text-ink">← كل المكوّنات</Link>
+        <span className="label">{catIndex(item.category)} / {catLabel(item.category)}</span>
+      </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-semibold text-brand">
-              {catLabel(item.category)}
-            </span>
+      <div className="mt-8 grid gap-6 sm:grid-cols-[1.4fr_1fr] sm:items-end sm:gap-12">
+        <h1 className="display text-[11vw] leading-[1.05] sm:text-[4.6vw]">
+          <MaskLine>{item.title}</MaskLine>
+        </h1>
+        <Reveal delay={0.1}>
+          <p className="text-[13.5px] leading-8 text-ink/80">{item.description}</p>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
             {item.tags.map((t) => (
-              <span key={t} className="rounded-full border border-line bg-surface px-3 py-1 text-[11px] text-muted">
-                {t}
-              </span>
+              <span key={t} className="label">{t}</span>
             ))}
           </div>
-
-          <h1 className="mt-5 text-3xl font-black leading-tight sm:text-5xl">{item.title}</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-8 text-muted">{item.description}</p>
         </Reveal>
+      </div>
 
-        <Reveal delay={0.08}>
-          <div className="relative mt-10 overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_40px_120px_-70px_rgba(0,0,0,.85)]">
-            <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-brand3/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-              </div>
-              <span className="text-[10px] text-muted">معاينة حقيقية — جرّبها بنفسك</span>
-              <span className="w-10" />
-            </div>
-            <PreviewStage slug={item.slug} className="min-h-[340px] p-8 sm:p-10" />
-          </div>
-        </Reveal>
+      <div className="mt-10 border border-line bg-plate">
+        <PreviewPlate slug={item.slug} zoom className="min-h-[320px] sm:min-h-[440px]" />
+      </div>
 
-        <div className="mt-8">
-          <DetailTabs code={item.code} prompt={item.prompt} title={`${item.slug}.tsx`} />
-        </div>
+      <div className="mt-4 flex items-baseline justify-between">
+        <span className="label">معاينة حقيقية — جرّبها</span>
+        <span className="label">{String(i + 1).padStart(2, "0")} / {String(COMPONENTS.length).padStart(2, "0")}</span>
+      </div>
 
-        {related.length > 0 && (
-          <section className="mt-16">
-            <h2 className="text-sm font-bold text-muted">من نفس الفئة</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
-              {related.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/components/${r.slug}`}
-                  className="group rounded-2xl border border-line bg-surface p-5 transition hover:-translate-y-1 hover:border-brand/40"
-                >
-                  <h3 className="text-sm font-bold group-hover:text-brand">{r.title}</h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-6 text-muted">{r.description}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+      <div className="mt-10">
+        <CodePanel code={item.code} prompt={item.prompt} />
+      </div>
 
-        <nav className="mt-14 flex items-center justify-between gap-4 border-t border-line pt-6">
+      <nav className="mt-14 grid grid-cols-2 divide-x divide-line border-y border-line">
+        <div className="py-5 pe-4">
           {prev ? (
-            <Link href={`/components/${prev.slug}`} className="group flex items-center gap-2 text-xs font-bold text-muted hover:text-ink">
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              {prev.title}
+            <Link href={`/components/${prev.slug}`} className="group block">
+              <span className="label">السابق</span>
+              <span className="mt-1 block text-base font-medium transition-colors group-hover:text-accent">{prev.title}</span>
             </Link>
           ) : (
-            <span />
+            <span className="label opacity-40">السابق</span>
           )}
+        </div>
+        <div className="py-5 ps-4 text-end">
           {next ? (
-            <Link href={`/components/${next.slug}`} className="group flex items-center gap-2 text-xs font-bold text-muted hover:text-ink">
-              {next.title}
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            <Link href={`/components/${next.slug}`} className="group block">
+              <span className="label">التالي</span>
+              <span className="mt-1 block text-base font-medium transition-colors group-hover:text-accent">{next.title}</span>
             </Link>
           ) : (
-            <span />
+            <span className="label opacity-40">التالي</span>
           )}
-        </nav>
+        </div>
+      </nav>
+
+      <div className="mt-10">
+        <a href="https://github.com/abdelftahmohamed745-beep/aura-ar" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-ink pb-1 text-[13px] font-medium">
+          شوف الكود على جيت هوب <ArrowUpLeft className="h-3.5 w-3.5" />
+        </a>
       </div>
     </article>
   );

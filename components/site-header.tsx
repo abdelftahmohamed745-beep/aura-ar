@@ -1,162 +1,123 @@
 "use client";
 
-import { GithubIcon } from "@/components/icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X, ArrowUpLeft } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/", label: "الرئيسية" },
-  { href: "/components", label: "المكوّنات" },
-  { href: "/#how", label: "طريقة الاستخدام" },
+  { href: "/", label: "الرئيسية", n: "01" },
+  { href: "/components", label: "المكوّنات", n: "02" },
+  { href: "/#how", label: "الاستخدام", n: "03" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
   useEffect(() => setOpen(false), [pathname]);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 pt-3">
-        <div className="container-page">
-          <motion.nav
-            initial={{ y: -24, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className={cn(
-              "flex items-center justify-between gap-4 rounded-2xl px-3 py-2 transition-all duration-300",
-              scrolled ? "glass shadow-[0_10px_40px_-24px_rgba(0,0,0,.5)]" : "border border-transparent",
-            )}
-          >
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(140deg,var(--brand),var(--brand2))] text-white shadow-[0_8px_24px_-10px_var(--ring)]">
-                <span className="text-[15px] font-extrabold leading-none">م</span>
-                <span className="absolute -inset-1 -z-10 rounded-2xl bg-brand/30 blur-md" />
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="text-base font-extrabold">مكوّنات</span>
-                <span className="mt-1 text-[10px] text-muted">مكتبة عربية للمبرمجين</span>
-              </span>
-            </Link>
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+          scrolled ? "border-line bg-paper/85 backdrop-blur-md" : "border-transparent",
+        )}
+      >
+        <div className="shell flex h-14 items-center justify-between gap-4 sm:h-16">
+          <Link href="/" className="flex items-baseline gap-2">
+            <span className="display text-lg sm:text-xl">مكوّنات</span>
+            <span className="label hidden sm:inline">Design Library</span>
+          </Link>
 
-            <div className="hidden items-center gap-1 md:flex">
-              {links.map((l) => {
-                const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href.replace("/#", "/"));
-                return (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className={cn(
-                      "relative rounded-full px-4 py-2 text-sm transition-colors",
-                      active ? "text-ink" : "text-muted hover:text-ink",
-                    )}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-surface2"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
+          <nav className="hidden items-center gap-6 md:flex">
+            {links.map((l) => {
+              const active = l.href === "/" ? pathname === "/" : pathname.startsWith("/components");
+              return (
+                <Link key={l.href} href={l.href} className="group flex items-baseline gap-1.5">
+                  <span className="label !text-[9px] opacity-50">{l.n}</span>
+                  <span className={cn("relative text-[13px] transition-colors", active ? "text-ink" : "text-muted group-hover:text-ink")}>
                     {l.label}
-                  </Link>
-                );
-              })}
-            </div>
+                    <span
+                      className={cn(
+                        "absolute -bottom-1 start-0 h-px w-full origin-right scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100",
+                        active && "scale-x-100",
+                      )}
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
 
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              <a
-                href={SITE.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="hidden h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs font-semibold text-muted transition hover:text-ink sm:flex"
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-                جيت هوب
-              </a>
-              <Link
-                href="/components"
-                className="hidden h-9 items-center gap-1.5 rounded-full bg-[linear-gradient(100deg,var(--brand),var(--brand2))] px-4 text-xs font-bold text-white shadow-[0_10px_30px_-14px_var(--ring)] sm:flex"
-              >
-                ابدأ التصفح
-                <ArrowUpLeft className="h-3.5 w-3.5" />
-              </Link>
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface md:hidden"
-                aria-label="القائمة"
-              >
-                <Menu className="h-4 w-4" />
-              </button>
-            </div>
-          </motion.nav>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <a
+              href={SITE.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden h-9 items-center border border-ink bg-ink px-3 text-[12px] font-medium text-paper transition-opacity hover:opacity-90 sm:flex"
+            >
+              جيت هوب
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="القائمة"
+              className="flex h-9 w-9 flex-col items-center justify-center gap-1 border border-line md:hidden"
+            >
+              <span className="h-px w-4 bg-ink" />
+              <span className="h-px w-4 bg-ink" />
+            </button>
+          </div>
         </div>
       </header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-bg/80 backdrop-blur-xl md:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[70] bg-ink text-paper md:hidden"
           >
-            <div className="container-page flex h-full flex-col">
-              <div className="flex items-center justify-between py-5">
-                <span className="text-lg font-extrabold">مكوّنات</span>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface"
-                  aria-label="إغلاق"
+            <div className="shell flex h-14 items-center justify-between">
+              <span className="display text-lg">مكوّنات</span>
+              <button onClick={() => setOpen(false)} aria-label="إغلاق" className="border border-paper/25 px-3 py-1.5 text-[12px]">
+                إغلاق
+              </button>
+            </div>
+            <nav className="shell mt-10 flex flex-col">
+              {[...links, { href: "/components", label: "كل المكوّنات", n: "04" }].map((l, i) => (
+                <motion.div
+                  key={l.href + i}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.12 + i * 0.06, duration: 0.45 }}
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="mt-6 flex flex-col gap-2">
-                {[...links, { href: "/components", label: "كل المكوّنات" }].map((l, i) => (
-                  <motion.div
-                    key={l.href + i}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * i, duration: 0.4 }}
-                  >
-                    <Link
-                      href={l.href}
-                      className="block rounded-2xl border border-line bg-surface px-5 py-4 text-lg font-bold"
-                    >
-                      {l.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="mt-auto pb-8">
-                <a
-                  href={SITE.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-5 py-4 text-sm font-semibold"
-                >
-                  <GithubIcon className="h-4 w-4" /> الكود على جيت هوب
-                </a>
-              </div>
+                  <Link href={l.href} className="flex items-baseline justify-between border-b border-paper/15 py-5">
+                    <span className="display text-3xl">{l.label}</span>
+                    <span className="label !text-paper/40">{l.n}</span>
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <div className="shell mt-10">
+              <a href={SITE.repo} target="_blank" rel="noreferrer" className="label !text-paper/60">
+                GitHub — abdelftahmohamed745-beep/aura-ar
+              </a>
             </div>
           </motion.div>
         )}

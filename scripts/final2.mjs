@@ -1,0 +1,15 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox","--disable-gpu","--lang=ar"] });
+const base = "https://abdelftahmohamed745-beep.github.io/aura-ar";
+const p1 = await b.newPage();
+await p1.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await p1.goto(base + "/components/", { waitUntil: "networkidle0" });
+await new Promise(r => setTimeout(r, 900));
+await p1.screenshot({ path: "/downloads/shots/G1-mobile-list.png" });
+const p2 = await b.newPage();
+await p2.setViewport({ width: 1440, height: 1000 });
+await p2.goto(base + "/components/dropdown-menu/", { waitUntil: "networkidle0" });
+await new Promise(r => setTimeout(r, 900));
+await p2.screenshot({ path: "/downloads/shots/G2-dropdown-live.png", clip: { x: 0, y: 200, width: 1440, height: 760 } });
+console.log("ok");
+await b.close();

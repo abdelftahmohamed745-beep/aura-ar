@@ -1,36 +1,32 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Aurora, GridLines } from "@/components/backgrounds";
-import { BrowseClient } from "@/components/browse-client";
-import { Reveal, ShimmerText } from "@/components/ui";
+import { Suspense } from "react";
+import { MaskLine } from "@/components/ui";
+import { BrowseList } from "@/components/browse-list";
 import { COMPONENTS } from "@/lib/registry";
 
 export const metadata: Metadata = {
-  title: "كل المكوّنات",
-  description: "تصفّح مكتبة المكوّنات العربية: أزرار، كروت، هيرو، نصوص، حركة، تنقل، وفورم.",
+  title: "المكوّنات",
+  description: "كل مكوّنات المكتبة: معاينة شغالة، كود، وبرومبت عربي.",
 };
 
 export default function ComponentsPage() {
   return (
-    <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
-      <Aurora className="opacity-70" />
-      <GridLines className="opacity-50" />
-      <div className="container-page relative">
-        <Reveal>
-          <p className="text-xs font-bold text-brand">المكتبة</p>
-          <h1 className="mt-3 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">
-            كل <ShimmerText>المكوّنات</ShimmerText> في مكان واحد
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-muted">
-            {COMPONENTS.length} مكوّن جاهز، كل واحد بمعاينة حقيقية شغالة، وكود وبرومبت تنسخهم على طول.
-          </p>
-        </Reveal>
-
-        <div className="mt-10">
-          <Suspense fallback={<div className="h-40" />}>
-            <BrowseClient items={COMPONENTS} />
-          </Suspense>
-        </div>
+    <section className="shell pt-24 sm:pt-28">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <span className="label">الفهرس</span>
+        <span className="label">{String(COMPONENTS.length).padStart(2, "0")} مكوّن</span>
+      </div>
+      <h1 className="display mt-8 text-[12vw] leading-[1.05] sm:text-[5.4vw]">
+        <MaskLine>كل المكوّنات</MaskLine>
+      </h1>
+      <p className="mt-5 max-w-lg text-[13.5px] leading-8 text-muted">
+        افتح أي مكوّن تشوفه شغّال، وتاخد الكود والبرومبت بتاعه. كلهم مبنيين على نفس الهوية: نفس الألوان، نفس المسافات،
+        نفس الحركة.
+      </p>
+      <div className="mt-10">
+        <Suspense fallback={<div className="h-40" />}>
+          <BrowseList items={COMPONENTS} />
+        </Suspense>
       </div>
     </section>
   );
