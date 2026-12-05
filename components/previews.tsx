@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Check, Loader2, ArrowLeft, Heart, Share2, Bell, ChevronDown, Star } from "lucide-react";
+import { Check, Loader2, ArrowLeft, Heart, Share2, Bell, ChevronDown, Star, ChevronLeft, Zap, Shield, Smartphone, Plus, Search, X, User, Settings, LogOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -547,6 +547,208 @@ function BentoGridPreview() {
   );
 }
 
+
+function LogoCloudPreview() {
+  const logos = ["Dawry", "Nazzel", "Hekaya", "Mizan", "Noor", "Souq"];
+  return (
+    <div className="w-full max-w-lg">
+      <p className="text-center text-[11px] text-muted">بيستخدموها فرق في 6 دول</p>
+      <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+        {logos.map((l) => (
+          <div key={l} className="grid h-14 place-items-center rounded-xl border border-line bg-surface text-xs font-bold text-muted transition hover:border-brand/40 hover:text-ink">
+            {l}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FeatureListPreview() {
+  const items = [
+    { icon: Zap, title: "سريع", text: "صفحات ثابتة بدون انتظار." },
+    { icon: Shield, title: "آمن", text: "مفيش مفاتيح في الواجهة." },
+    { icon: Smartphone, title: "موبايل أولاً", text: "بيشتغل من 320px." },
+  ];
+  return (
+    <ul className="w-72 space-y-5">
+      {items.map(({ icon: Icon, title, text }) => (
+        <li key={title} className="flex gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+            <Icon className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-sm font-bold">{title}</p>
+            <p className="text-xs leading-6 text-muted">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CtaBannerPreview() {
+  return (
+    <div className="relative isolate w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-[#08080f] px-6 py-12 text-center">
+      <div className="absolute inset-x-0 -bottom-24 h-56 bg-brand/30 blur-[80px]" />
+      <div className="relative">
+        <h3 className="text-2xl font-black text-white">جاهز تبدأ؟</h3>
+        <p className="mx-auto mt-2 max-w-xs text-xs text-white/60">المكتبة مفتوحة المصدر ومجانية.</p>
+        <div className="mt-5 flex justify-center gap-2">
+          <button className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-neutral-900">ابدأ</button>
+          <span className="rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold text-white">جيت هوب</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FaqAccordionPreview() {
+  const faq = [
+    { q: "المكوّنات مجانية؟", a: "أيوه، مفتوحة المصدر بالكامل." },
+    { q: "بتشتغل مع Vite؟", a: "أي مشروع React بيشتغل." },
+    { q: "فيه دعم RTL؟", a: "مبني RTL من الأساس." },
+  ];
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="w-80 divide-y divide-line rounded-2xl border border-line bg-surface">
+      {faq.map((item, i) => (
+        <div key={item.q}>
+          <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-3 p-4 text-start">
+            <span className={cn("text-sm font-bold", open === i && "text-brand")}>{item.q}</span>
+            <motion.span animate={{ rotate: open === i ? 45 : 0 }} className="flex h-6 w-6 items-center justify-center rounded-full border border-line">
+              <Plus className="h-3 w-3" />
+            </motion.span>
+          </button>
+          <AnimatePresence initial={false}>
+            {open === i && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                <p className="px-4 pb-4 text-xs leading-6 text-muted">{item.a}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SearchInputPreview() {
+  const data = ["زر متدرج", "كارت توهج", "هيرو شبكي", "تابس متحركة"];
+  const [q, setQ] = useState("");
+  const results = q ? data.filter((d) => d.includes(q)) : [];
+  return (
+    <div className="relative w-72">
+      <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="دوّر على مكوّن..."
+        className="h-12 w-full rounded-full border border-line bg-surface ps-11 pe-10 text-sm outline-none transition focus:border-brand/50 focus:ring-4 focus:ring-brand/10"
+      />
+      {q && (
+        <button onClick={() => setQ("")} className="absolute end-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink" aria-label="مسح">
+          <X className="h-4 w-4" />
+        </button>
+      )}
+      <AnimatePresence>
+        {results.length > 0 && (
+          <motion.ul
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="absolute top-full z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface2 p-1 text-xs shadow-2xl backdrop-blur"
+          >
+            {results.map((r) => (
+              <li key={r} className="cursor-pointer rounded-xl px-3 py-2 text-muted transition hover:bg-surface hover:text-ink">{r}</li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function NewsletterFormPreview() {
+  const [done, setDone] = useState(false);
+  if (done) {
+    return (
+      <div className="flex w-72 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-500">
+        <Check className="h-4 w-4" /> تم الاشتراك، شكراً!
+      </div>
+    );
+  }
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setDone(true);
+      }}
+      className="flex w-72 items-center gap-2 rounded-full border border-line bg-surface p-1.5"
+    >
+      <input type="email" required placeholder="بريدك الإلكتروني" className="min-w-0 flex-1 bg-transparent px-3 text-xs outline-none placeholder:text-muted/70" />
+      <button className="rounded-full bg-ink px-4 py-2 text-xs font-bold text-bg">اشترك</button>
+    </form>
+  );
+}
+
+function BreadcrumbPreview() {
+  const path = ["الرئيسية", "المكوّنات", "كروت"];
+  return (
+    <nav className="flex items-center gap-1.5 text-[11px] text-muted">
+      {path.map((p, i) => (
+        <span key={p} className="flex items-center gap-1.5">
+          {i < path.length - 1 ? <span className="cursor-pointer transition hover:text-ink">{p}</span> : <span className="font-bold text-ink">{p}</span>}
+          {i < path.length - 1 && <ChevronLeft className="h-3 w-3" />}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+function DropdownMenuPreview() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, []);
+  return (
+    <div ref={ref} className="relative">
+      <button
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-bold"
+      >
+        حسابي <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="absolute end-0 top-full z-20 mt-2 w-40 overflow-hidden rounded-xl border border-line bg-surface2 p-1 text-xs shadow-2xl backdrop-blur"
+          >
+            {[
+              { icon: User, label: "حسابي" },
+              { icon: Settings, label: "الإعدادات" },
+              { icon: LogOut, label: "خروج", danger: true },
+            ].map(({ icon: Icon, label, danger }) => (
+              <li key={label} className={cn("flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 transition hover:bg-surface", danger ? "text-rose-500" : "text-muted hover:text-ink")}>
+                <Icon className="h-3.5 w-3.5" /> {label}
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export const PREVIEWS: Record<string, React.ComponentType> = {
   "shimmer-button": ShimmerButtonPreview,
   "magnetic-button": MagneticButtonPreview,
@@ -570,4 +772,12 @@ export const PREVIEWS: Record<string, React.ComponentType> = {
   "grid-hero": GridHeroPreview,
   "split-hero": SplitHeroPreview,
   "bento-grid": BentoGridPreview,
+  "logo-cloud": LogoCloudPreview,
+  "feature-list": FeatureListPreview,
+  "cta-banner": CtaBannerPreview,
+  "faq-accordion": FaqAccordionPreview,
+  "search-input": SearchInputPreview,
+  "newsletter-form": NewsletterFormPreview,
+  "breadcrumb": BreadcrumbPreview,
+  "dropdown-menu": DropdownMenuPreview,
 };

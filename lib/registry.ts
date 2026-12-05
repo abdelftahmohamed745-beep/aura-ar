@@ -707,6 +707,302 @@ export function TestimonialCard() {
   );
 }`,
   },
+
+  {
+    slug: "logo-cloud",
+    title: "سحابة شعارات",
+    category: "sections",
+    description: "شعارات عملاء ثابتة بتوهج خفيف، بتوحي بالثقة من غير زحمة.",
+    tags: ["Tailwind", "Social proof"],
+    prompt:
+      "اعمل قسم شعارات React: عنوان صغير رمادي في النص، وتحتة شبكة 3 أعمدة على الموبايل و5 على الديسكتوب، كل شعار في صندوق بحدود رقيقة وخلفية شبه شفافة، وبلون باهت يبان أوضح عند الـ hover. استخدم نص أو SVG بسيط بدل صور.",
+    code: `const logos = ["Dawry", "Nazzel", "Hekaya", "Mizan", "Noor", "Souq"];
+
+export function LogoCloud() {
+  return (
+    <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-8">
+      <p className="text-center text-xs text-white/40">بيستخدموها فرق في 6 دول</p>
+      <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6">
+        {logos.map((l) => (
+          <div
+            key={l}
+            className="grid h-14 place-items-center rounded-xl border border-white/10 text-sm font-bold text-white/40 transition hover:border-violet-400/40 hover:text-white"
+          >
+            {l}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}`,
+  },
+  {
+    slug: "feature-list",
+    title: "قائمة ميزات",
+    category: "sections",
+    description: "أيقونات صغيرة في مربعات + عنوان ووصف لكل ميزة.",
+    tags: ["Tailwind", "Icons"],
+    prompt:
+      "اعمل قائمة ميزات React: كل عنصر صف فيه مربع أيقونة 40px باستدارة، وتحته عنوان بخط عريض ووصف بخط باهت. خلّي المسافات بين العناصر 20px، والأيقونة بخلفية بلون البراند بشفافية 10% والنص بلون البراند.",
+    code: `import { Zap, Shield, Smartphone } from "lucide-react";
+
+const items = [
+  { icon: Zap, title: "سريع", text: "صفحات ثابتة بدون انتظار." },
+  { icon: Shield, title: "آمن", text: "مفيش مفاتيح في الواجهة." },
+  { icon: Smartphone, title: "موبايل أولاً", text: "بيشتغل من 320px." },
+];
+
+export function FeatureList() {
+  return (
+    <ul className="w-72 space-y-5">
+      {items.map(({ icon: Icon, title, text }) => (
+        <li key={title} className="flex gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-400">
+            <Icon className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-sm font-bold text-white">{title}</p>
+            <p className="text-xs leading-6 text-white/50">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}`,
+  },
+  {
+    slug: "cta-banner",
+    title: "بانر دعوة للإجراء",
+    category: "sections",
+    description: "شريط عريض بتوهج وشهب وزرارين، لتقفيل الصفحة.",
+    tags: ["Tailwind", "CTA"],
+    prompt:
+      "اعمل بانر CTA React: حاوية باستدارة كبيرة وخلفية غامقة، توهج بنفسجي في النص بـ blur، عنوان كبير أبيض وسطر وصف رمادي، وزرارين واحد أبيض وواحد بحدود شفافة. ضيف هالة علوية خفيفة عشان البانر يبان منفصل عن الصفحة.",
+    code: `export function CtaBanner() {
+  return (
+    <section className="relative isolate overflow-hidden rounded-3xl bg-neutral-950 px-6 py-14 text-center">
+      <div className="absolute inset-x-0 -bottom-24 h-56 bg-violet-600/25 blur-[80px]" />
+      <div className="relative">
+        <h2 className="text-3xl font-black text-white">جاهز تبدأ؟</h2>
+        <p className="mx-auto mt-3 max-w-sm text-sm text-white/60">المكتبة مفتوحة المصدر ومجانية.</p>
+        <div className="mt-6 flex justify-center gap-2">
+          <button className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-neutral-900">ابدأ</button>
+          <a href="#" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-bold text-white">
+            جيت هوب
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}`,
+  },
+  {
+    slug: "faq-accordion",
+    title: "أسئلة شائعة (أكورديون)",
+    category: "sections",
+    description: "سؤال بيفتح ويقفل بحركة ارتفاع ناعمة، وزرار بيتحوّل لعلامة ضرب.",
+    tags: ["Motion", "Accordion"],
+    prompt:
+      "اعمل أكورديون React: كل عنصر زرار بعنوان السؤال وأيقونة زائد بتلف 45 درجة لما يفتح. استخدم AnimatePresence و motion.div بحركة height من 0 لـ auto مع opacity، ومدة 0.3 ثانية. اقفل الباقي لما تفتح واحد.",
+    code: `"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+
+const faq = [
+  { q: "المكوّنات مجانية؟", a: "أيوه، مفتوحة المصدر بالكامل." },
+  { q: "بتشتغل مع Vite؟", a: "أي مشروع React بيشتغل." },
+];
+
+export function FaqAccordion() {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <div className="w-80 divide-y divide-white/10 rounded-2xl border border-white/10">
+      {faq.map((item, i) => (
+        <div key={item.q}>
+          <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-3 p-4 text-start">
+            <span className="text-sm font-bold text-white">{item.q}</span>
+            <Plus className="h-4 w-4 text-white/40 transition-transform" style={{ transform: open === i ? "rotate(45deg)" : "none" }} />
+          </button>
+          <AnimatePresence initial={false}>
+            {open === i && (
+              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                <p className="px-4 pb-4 text-xs leading-6 text-white/50">{item.a}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}`,
+  },
+  {
+    slug: "search-input",
+    title: "حقل بحث",
+    category: "forms",
+    description: "حقل باستدارة كاملة وأيقونة، بيفتح نتيجة فورية تحتيه.",
+    tags: ["React", "UX"],
+    prompt:
+      "اعمل حقل بحث React: input باستدارة كاملة، أيقونة بحث على اليمين في RTL (start)، وزرار مسح صغير بيظهر لما يكون فيه نص. تحت الحقل تظهر قائمة نتائج منسدلة بحدود وظل، وبتتقفل لما الحقل يفضى. استخدم dir=rtl والمسافات المنطقية.",
+    code: `"use client";
+import { Search, X } from "lucide-react";
+import { useState } from "react";
+
+const data = ["زر متدرج", "كارت توهج", "هيرو شبكي", "تابس متحركة"];
+
+export function SearchInput() {
+  const [q, setQ] = useState("");
+  const results = q ? data.filter((d) => d.includes(q)) : [];
+
+  return (
+    <div className="relative w-72">
+      <Search className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="دوّر على مكوّن..."
+        className="h-12 w-full rounded-full border border-white/10 bg-white/5 ps-11 pe-10 text-sm text-white outline-none focus:border-violet-400/50"
+      />
+      {q && (
+        <button onClick={() => setQ("")} className="absolute end-3 top-1/2 -translate-y-1/2 text-white/40">
+          <X className="h-4 w-4" />
+        </button>
+      )}
+      {results.length > 0 && (
+        <ul className="absolute top-full mt-2 w-full rounded-2xl border border-white/10 bg-neutral-900 p-1 text-sm text-white shadow-2xl">
+          {results.map((r) => (
+            <li key={r} className="rounded-xl px-3 py-2 hover:bg-white/10">{r}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}`,
+  },
+  {
+    slug: "newsletter-form",
+    title: "فورم اشتراك",
+    category: "forms",
+    description: "حقل إيميل وزرار جواه، مع حالة نجاح بعد الإرسال.",
+    tags: ["React", "Forms"],
+    prompt:
+      "اعمل فورم اشتراك React: حاوية باستدارة كاملة فيها input شفاف وزرار جواها على الطرف. بعد الإرسال استبدل الفورم برسالة نجاح خضراء بأيقونة صح مع حركة fade. تحقق من الإيميل بـ required و type=email.",
+    code: `"use client";
+import { Check } from "lucide-react";
+import { useState } from "react";
+
+export function NewsletterForm() {
+  const [done, setDone] = useState(false);
+
+  if (done) {
+    return (
+      <div className="flex w-72 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
+        <Check className="h-4 w-4" /> تم الاشتراك، شكراً!
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setDone(true);
+      }}
+      className="flex w-72 items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1.5"
+    >
+      <input type="email" required placeholder="بريدك الإلكتروني" className="min-w-0 flex-1 bg-transparent px-3 text-xs text-white outline-none" />
+      <button className="rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-900">اشترك</button>
+    </form>
+  );
+}`,
+  },
+  {
+    slug: "breadcrumb",
+    title: "مسار تنقل",
+    category: "navigation",
+    description: "مسار الصفحة بفواصل صغيرة، مع العنصر الحالي بلون أوضح.",
+    tags: ["Tailwind", "RTL"],
+    prompt:
+      "اعمل مسار تنقل React بـ Tailwind: روابط صغيرة بفواصل chevron بينهم، والعنصر الأخير بخط أعرض ولون أوضح من غير لينك. خلّي الفواصل تشير للشمال في RTL (chevron-left)، واستخدم hover:text-white على اللينكات.",
+    code: `import { ChevronLeft } from "lucide-react";
+
+const path = ["الرئيسية", "المكوّنات", "كروت"];
+
+export function Breadcrumb() {
+  return (
+    <nav className="flex items-center gap-1.5 text-[11px] text-white/40">
+      {path.map((p, i) => (
+        <span key={p} className="flex items-center gap-1.5">
+          {i < path.length - 1 ? (
+            <a href="#" className="hover:text-white">{p}</a>
+          ) : (
+            <span className="font-bold text-white">{p}</span>
+          )}
+          {i < path.length - 1 && <ChevronLeft className="h-3 w-3" />}
+        </span>
+      ))}
+    </nav>
+  );
+}`,
+  },
+  {
+    slug: "dropdown-menu",
+    title: "قائمة منسدلة",
+    category: "navigation",
+    description: "قائمة بتنفتح بحركة صغيرة، وبتتقفل بالضغط برة أو Esc.",
+    tags: ["React", "A11y"],
+    prompt:
+      "اعمل قائمة منسدلة React: زرار بيفتح قائمة absolute تحته، والقائمة بتظهر بـ opacity و y خفيفين. اقفلها لما تدوس برة (useEffect على document click) أو تدوس Escape. ضيف aria-expanded على الزرار.",
+    code: `"use client";
+import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown, User, Settings, LogOut } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+export function DropdownMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold text-white"
+      >
+        حسابي <ChevronDown className="h-3.5 w-3.5" />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="absolute end-0 top-full z-20 mt-2 w-40 rounded-xl border border-white/10 bg-neutral-900 p-1 text-xs text-white shadow-xl"
+          >
+            <li className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-white/10"><User className="h-3.5 w-3.5" /> حسابي</li>
+            <li className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-white/10"><Settings className="h-3.5 w-3.5" /> الإعدادات</li>
+            <li className="flex items-center gap-2 rounded-lg px-3 py-2 text-rose-400 hover:bg-rose-500/10"><LogOut className="h-3.5 w-3.5" /> خروج</li>
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}`,
+  },
 ];
 
 export const getComponent = (slug: string) => COMPONENTS.find((c) => c.slug === slug);
