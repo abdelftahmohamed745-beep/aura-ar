@@ -10,7 +10,7 @@ export function HeroShowcase() {
       initial={{ opacity: 0, y: 40, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto mt-14 max-w-4xl"
+      className="relative mx-auto mt-14 max-w-4xl overflow-x-clip"
     >
       <div className="pointer-events-none absolute -inset-x-8 -top-8 bottom-6 rounded-[3rem] bg-brand/15 blur-3xl" />
       <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_50px_140px_-70px_rgba(0,0,0,0.9)] backdrop-blur-xl">

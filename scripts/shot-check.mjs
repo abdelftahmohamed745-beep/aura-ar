@@ -1,0 +1,15 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox","--disable-gpu","--lang=ar"] });
+const page = await b.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto("https://abdelftahmohamed745-beep.github.io/aura-ar/components/", { waitUntil: "networkidle0", timeout: 45000 });
+await new Promise(r => setTimeout(r, 1000));
+const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+console.log("horizontal overflow px:", overflow);
+await page.screenshot({ path: "/downloads/shots/F5-live-filters.png", clip: { x: 0, y: 180, width: 1440, height: 300 } });
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await page.goto("https://abdelftahmohamed745-beep.github.io/aura-ar/", { waitUntil: "networkidle0" });
+await new Promise(r => setTimeout(r, 900));
+console.log("mobile overflow px:", await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
+await page.screenshot({ path: "/downloads/shots/F6-live-mobile.png" });
+await b.close();
