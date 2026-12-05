@@ -33,7 +33,7 @@ export function BrowseClient({ items }: { items: ComponentItem[] }) {
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex min-w-0 flex-wrap gap-1.5 md:flex-1">
           {tabs.map((t) => {
             const active = cat === t.slug;
             return (
